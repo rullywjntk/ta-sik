@@ -1,0 +1,36 @@
+# PostgreSQL + pgAdmin for DEVELOPMENT
+# run:  docker compose up -d
+# Variable taken from file ".env" in the same folder (see .env.example).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hris-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:?isi DB_USERNAME di .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+      POSTGRES_DB: ${DB_NAME:-hris_db}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - hris_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hris-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:?isi PGADMIN_EMAIL di .env}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?isi PGADMIN_PASSWORD di .env}
+    ports:
+      - '127.0.0.1:5050:80'
+    depends_on:
+      - db
+
+volumes:
+  hris_pgdata:
