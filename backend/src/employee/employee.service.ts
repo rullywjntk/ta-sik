@@ -110,6 +110,7 @@ export class EmployeeService {
   async setActive(id: number, active: boolean) {
     const employee = await this.findOne(id);
     employee.isActive = active;
+    return this.repository.save(employee);
   }
 
   private handleDuplicate(error: unknown) {

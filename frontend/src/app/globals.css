@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-base: #0b1020; /* latar halaman */
+  --color-surface: #131b30; /* kartu */
+  --color-surface2: #1b2540; /* input / elemen terangkat */
+  --color-line: #28345a; /* garis pemisah */
+  --color-fg: #e8ecf6; /* teks utama */
+  --color-muted: #8d99b8; /* teks sekunder */
+  --color-brand: #6366f1; /* warna aksen */
+  --color-brand-hover: #818cf8;
+  --color-ok: #10b981;
+  --color-danger: #ef4444;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-base: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface2: #eef2f9;
+  --color-line: #dbe2ef;
+  --color-fg: #0f172a;
+  --color-muted: #5b6782;
+  --color-brand: #4f46e5;
+  --color-brand-hover: #4338ca;
+  --color-ok: #059669;
+  --color-danger: #dc2626;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-base text-fg antialiased transition-colors duration-200;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Komponen kecil yang dipakai berulang =====
+   @utility = cara Tailwind v4 membuat kelas kustom yang tetap bisa dipakai bersama varian (hover:, md:, dst.) */
+@utility card {
+  @apply rounded-2xl border border-line/85 bg-surface/90 p-5 shadow-sm backdrop-blur-md dark:bg-surface/85 dark:shadow-lg dark:shadow-black/20;
+}
+/* text-base (16px) wajib agar iOS tidak otomatis zoom saat input difokuskan */
+@utility input {
+  @apply h-12 w-full rounded-xl border border-line bg-surface2/80 px-4 text-base text-fg placeholder:text-muted/70 outline-none transition duration-200 focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/20 dark:focus:bg-surface2;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-muted;
+}
+@utility btn {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-brand to-indigo-500 text-white shadow-lg shadow-brand/25 hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-transparent text-fg hover:bg-surface2;
+}
+@utility chip {
+  @apply inline-flex h-9 items-center rounded-full border border-line px-4 text-sm text-muted;
+}
+@utility chip-on {
+  @apply border-brand bg-brand/15 text-fg;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(100 116 139 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(100 116 139 / 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
