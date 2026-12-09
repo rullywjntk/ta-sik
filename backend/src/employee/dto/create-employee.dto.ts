@@ -9,7 +9,7 @@ import {
   IsString,
   MinLength,
 } from 'class-validator';
-import { Role } from 'src/entities/user.entity';
+import { Role } from '../../entities/user.entity';
 
 export class CreateEmployeeDto {
   @IsString() @IsNotEmpty() nik: string;
