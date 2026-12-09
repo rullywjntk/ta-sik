@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { ConfigService } from 'node_modules/@nestjs/config/dist/config.service';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 export interface JwtUser {
@@ -11,11 +10,11 @@ export interface JwtUser {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(config: ConfigService) {
+  constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: config.getOrThrow('JWT_SECRET'),
+      secretOrKey: process.env.JWT_SECRET || 'dev-secret-fallback',
     });
   }
 
