@@ -5,8 +5,8 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { Employee } from 'src/entities/employee.entity';
-import { Role, User } from 'src/entities/user.entity';
+import { Employee } from '../entities/employee.entity';
+import { Role, User } from '../entities/user.entity';
 import { DataSource, FindOptionsWhere, ILike, Repository } from 'typeorm';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
 import { UpdateEmployeeDto } from './dto/update-employee.dto';

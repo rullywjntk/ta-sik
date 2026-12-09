@@ -1,8 +1,8 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-import { Department } from 'src/entities/department.entity';
-import { Position } from 'src/entities/position.entity';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { Department } from '../entities/department.entity';
+import { Position } from '../entities/position.entity';
 import { Repository } from 'typeorm';
 
 @UseGuards(JwtAuthGuard)

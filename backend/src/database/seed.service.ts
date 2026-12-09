@@ -1,9 +1,9 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { Department } from 'src/entities/department.entity';
-import { Position } from 'src/entities/position.entity';
-import { Role, User } from 'src/entities/user.entity';
+import { Department } from '../entities/department.entity';
+import { Position } from '../entities/position.entity';
+import { Role, User } from '../entities/user.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()

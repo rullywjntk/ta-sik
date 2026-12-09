@@ -1,5 +1,5 @@
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Employee } from 'src/entities/employee.entity';
+import { Employee } from '../entities/employee.entity';
 import { EmployeeService } from './employee.service';
 import { EmployeeController } from './employee.controller';
 import { Module } from '@nestjs/common';
